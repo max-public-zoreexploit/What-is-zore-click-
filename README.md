@@ -1,4 +1,4 @@
-# 🛡️ Zero-Click Attacks: Definition, Examples & Protection
+# 🛡️ Zero-Click Attacks: Definition, & Examples
 
 [![Node.js](https://img.shields.io/badge/Node.js-Run%20Everywhere-339933?logo=node.js&logoColor=white)](https://nodejs.org/en)
 [![Telegram](https://img.shields.io/badge/Telegram-Contact%20Me-26A5E4?logo=telegram&logoColor=white)](https://t.me/PTxSoftwareStore)
