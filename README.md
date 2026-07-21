@@ -37,15 +37,7 @@ These attacks exploit flaws in apps that process data automatically — messagin
 - Bypasses traditional "don't click suspicious links" advice
 - Often used in targeted spyware/surveillance campaigns
 - Hard to detect without specialized forensic tools
-
-## How to Protect Against Zero-Click Attacks
-
-1. Keep OS and apps updated (patches close the exploited vulnerabilities)
-2. Enable Lockdown Mode (iOS) or similar hardened modes
-3. Use mobile threat detection / antivirus tools
-4. Limit unnecessary app permissions
-5. Reboot devices regularly (disrupts some memory-resident exploits)
-
+  
 ---
 
 ## Requirements
