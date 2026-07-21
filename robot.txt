@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.com/max-public-zoreexploit/What-is-zore-click-.git/sitemap.xml
+Sitemap: https://max-public-zoreexploit.github.io/What-is-zore-click-/sitemap.xml
