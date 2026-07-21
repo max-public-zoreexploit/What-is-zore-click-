@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a Zero-Click Attack? Definition, Examples &amp; Protection</title>
+<meta name="description" content="Learn what a zero-click attack is, how it works, real-world examples like Pegasus spyware, and how to protect your devices from these silent cyber threats.">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:title" content="What Is a Zero-Click Attack? Definition, Examples & Protection">
+<meta property="og:description" content="Zero-click attacks compromise devices with no user interaction at all. Learn how they work, real examples, and how to defend against them.">
+<meta property="og:type" content="article">
+
+<!-- Article Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Is a Zero-Click Attack? Definition, Examples & Protection",
+  "description": "Learn what a zero-click attack is, how it works, real-world examples like Pegasus spyware, and how to protect your devices from these silent cyber threats.",
+  "datePublished": "2026-07-21",
+  "dateModified": "2026-07-21",
+  "mainEntityOfPage": {
+    "@type": "WebPage"
+  }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a zero-click attack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A zero-click attack is a cyberattack that compromises a device without the victim clicking, opening, or downloading anything. It exploits flaws in how software automatically processes incoming data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can antivirus stop a zero-click attack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antivirus alone can't fully stop zero-click attacks since no malicious file needs to be opened. Mobile threat detection and OS-level protections like Lockdown Mode significantly reduce the risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if I've been targeted by a zero-click exploit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero-click attacks are designed to leave no visible trace. Detection usually requires forensic tools such as Mobile Verification Toolkit (MVT) or specialized threat-intelligence services, since there are rarely obvious symptoms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which apps are most commonly targeted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Messaging and calling apps are common targets because they process incoming data automatically, including images, video calls, and message previews, often before the user sees a notification."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --navy: #0b1220;
+    --navy-deep: #060a14;
+    --cream: #f2ede2;
+    --amber: #d9a441;
+    --amber-dim: #8a6a2c;
+    --line: rgba(242,237,226,0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--navy-deep);
+    color: var(--cream);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  header.hero {
+    padding: 4rem 1.5rem 3rem;
+    max-width: 780px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: rgba(242,237,226,0.75);
+    max-width: 60ch;
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    color: var(--cream);
+    border-left: 3px solid var(--amber);
+    padding-left: 0.8rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    color: var(--amber);
+    margin-top: 2rem;
+  }
+
+  p { color: rgba(242,237,226,0.85); }
+
+  ul, ol {
+    color: rgba(242,237,226,0.85);
+    padding-left: 1.3rem;
+  }
+
+  li { margin-bottom: 0.5rem; }
+
+  .callout {
+    background: var(--navy);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    padding: 1.2rem 1.4rem;
+    border-radius: 4px;
+    margin: 2rem 0;
+    font-size: 0.95rem;
+  }
+
+  .callout strong { color: var(--amber); }
+
+  .example-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .example-card {
+    background: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .example-card .mono {
+    font-size: 0.72rem;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .example-card h4 {
+    margin: 0 0 0.4rem;
+    color: var(--cream);
+    font-size: 1.02rem;
+  }
+
+  .example-card p { margin: 0; font-size: 0.92rem; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 1.2rem 0;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--cream);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-item summary::-webkit-details-marker { display: none; }
+
+  .faq-item summary::after {
+    content: '+';
+    color: var(--amber);
+    font-size: 1.3rem;
+    margin-left: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+
+  .faq-item p {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: rgba(242,237,226,0.5);
+  }
+
+  @media (min-width: 640px) {
+    .example-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow mono">Cybersecurity Awareness / Attack Types</div>
+  <h1>What Is a Zero-Click Attack?</h1>
+  <p class="lede">A zero-click attack compromises a device without the victim clicking, opening, downloading, or interacting with anything at all. It's one of the hardest categories of attack to defend against — because there's nothing to warn you it's happening.</p>
+</header>
+
+<main>
+
+  <p>Most cyberattacks depend on a mistake: a suspicious link clicked, an attachment opened, a fake login page filled in. A <strong>zero-click attack</strong> removes that requirement entirely. Instead of tricking a person, it exploits how software automatically processes incoming data — a message preview, an image thumbnail, a call notification — and runs malicious code before the user ever sees anything.</p>
+
+  <div class="callout">
+    <strong>Key idea:</strong> if a normal attack needs you to make a mistake, a zero-click attack needs you to do nothing at all. Your device does the work for the attacker simply by receiving the data.
+  </div>
+
+  <h2>How Zero-Click Attacks Work</h2>
+  <p>Every app that processes incoming content automatically is a potential target: messaging apps rendering a preview, email clients parsing an attachment, even the code that decodes an image or plays a voicemail. Attackers find a flaw in that parsing logic and craft a file or message that triggers it. The exploit runs the moment the data is received and processed by the device — no tap, no download, no confirmation dialog.</p>
+
+  <h2>Real-World Examples</h2>
+  <div class="example-grid">
+    <div class="example-card">
+      <span class="mono">iMessage / iOS</span>
+      <h4>Pegasus Spyware</h4>
+      <p>Developed by NSO Group, Pegasus has used zero-click iMessage exploits to install full surveillance spyware on iPhones with no interaction from the target.</p>
+    </div>
+    <div class="example-card">
+      <span class="mono">WhatsApp, 2019</span>
+      <h4>Missed Call Exploit</h4>
+      <p>A vulnerability in WhatsApp's call handling let attackers install spyware just by placing a call — the target didn't even need to answer.</p>
+    </div>
+  </div>
+
+  <h2>Why Zero-Click Attacks Are So Dangerous</h2>
+  <ul>
+    <li><strong>No warning signs.</strong> There's no suspicious link or file to second-guess.</li>
+    <li><strong>Bypasses user training.</strong> "Don't click unknown links" doesn't help here.</li>
+    <li><strong>Used in targeted surveillance.</strong> High-value individuals — journalists, activists, executives — are the most common targets.</li>
+    <li><strong>Hard to detect.</strong> Identifying an infection usually requires specialized forensic tools, not routine antivirus scans.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <details class="faq-item" open>
+    <summary>What is a zero-click attack?</summary>
+    <p>A zero-click attack is a cyberattack that compromises a device without the victim clicking, opening, or downloading anything. It exploits flaws in how software automatically processes incoming data.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Can antivirus stop a zero-click attack?</summary>
+    <p>Antivirus alone can't fully stop zero-click attacks since no malicious file needs to be opened. Mobile threat detection and OS-level protections like Lockdown Mode significantly reduce the risk.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>How do I know if I've been targeted by a zero-click exploit?</summary>
+    <p>Zero-click attacks are designed to leave no visible trace. Detection usually requires forensic tools such as Mobile Verification Toolkit (MVT) or specialized threat-intelligence services, since there are rarely obvious symptoms.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Which apps are most commonly targeted?</summary>
+    <p>Messaging and calling apps are common targets because they process incoming data automatically, including images, video calls, and message previews, often before the user sees a notification.</p>
+  </details>
+
+</main>
+
+<footer>
+  This page is for educational awareness purposes. Zero-click attack techniques described here are publicly documented and referenced for defensive understanding only.
+</footer>
+
+</body>
+</html>
